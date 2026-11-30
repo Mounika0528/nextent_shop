@@ -22,12 +22,12 @@ jobs:
       - name: Get Flutter packages
         run: flutter pub get
       - name: Build installable Android APK
-        run: flutter build apk --release
+        run: flutter build apk --release --split-per-abi
       - name: Save APK for download
         uses: actions/upload-artifact@v4
         with:
           name: nextent-shop-android-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/*-release.apk
           if-no-files-found: error
           retention-days: 30
       - name: Publish public APK download
@@ -37,4 +37,4 @@ jobs:
           name: NextENT Shop Android APK ${{ github.run_number }}
           body: Installable Android APK for NextENT Shop.
           prerelease: true
-          files: build/app/outputs/flutter-apk/app-release.apk
+          files: build/app/outputs/flutter-apk/*-release.apk
